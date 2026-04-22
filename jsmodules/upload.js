@@ -1,6 +1,8 @@
-
+import apiEndPoints from "../config/config.js";
 const uploadBtn = document.getElementById('uploadBtn');
 const fileInput = document.getElementById('fileInput');
+
+
 
 uploadBtn.addEventListener('click', async () => {
     const file = fileInput.files[0];
@@ -8,12 +10,25 @@ uploadBtn.addEventListener('click', async () => {
     if (!file) {
         alert("Please select a file first!");
         return;
+    } 
+    
+    const formData = new FormData();
+    formData.append('file', file);
+    try {
+        const response = await fetch(apiEndPoints.upload, {
+            method: 'POST',
+            body: formData 
+        });
+        const result = await response.json();
+        if (response.ok) {
+            alert("File uploaded and processed successfully!");
+        } else {
+            alert(`Error: ${result.message || 'Failed to process the file.'}`);
+        }
+    } catch (error) {
+        console.error("Error uploading file:", error);
     }
 
-    console.log("File selected:", file.name);
-
-    
-    alert(`File "${file.name}" is ready to be processed.`);
 });
 
 
