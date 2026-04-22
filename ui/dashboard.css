@@ -203,18 +203,6 @@ body::before {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-/* Ensure the grid and boxes have size */
 .dashboard-grid {
     display: flex;
     gap: 20px;
@@ -227,8 +215,8 @@ body::before {
     padding: 20px;
     border-radius: 8px;
     flex: 1;
-    min-width: 400px; /* Gives the chart a minimum width */
-    min-height: 300px; /* CRITICAL: Charts need height to appear */
+    min-width: 400px;
+    min-height: 300px; 
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
@@ -248,12 +236,12 @@ canvas {
     background: #fff;
     padding: 15px;
     border-radius: 8px;
-    height: 300px; /* Fixed height for small footprint */
+    height: 300px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 canvas {
-    max-height: 220px !important; /* Forces chart to stay within box */
+    max-height: 220px !important; 
 }
 
 .summary-container {
@@ -269,4 +257,40 @@ canvas {
     padding: 15px;
     border-radius: 8px;
     text-align: center;
+}
+
+
+.tables-section {
+    margin-top: 20px;
+    color: white;
+}
+
+.table-container {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.report-table th, .report-table td {
+    border: 1px solid #444;
+    padding: 12px;
+    text-align: left;
+}
+
+.report-table th {
+    background-color: #2c3e50;
+    font-weight: 600;
+}
+
+
+.chart-box canvas {
+    max-height: 250px !important;
+    width: 100% !important;
 }

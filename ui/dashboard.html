@@ -29,9 +29,22 @@
 
         <div class="content">
             <div class="summary-container">
-                <div class="stat-card"><h4>AR > 90 Days</h4><p id="ar90Value">$0.00</p></div>
-                <div class="stat-card"><h4>Days in AR (Ins)</h4><p id="daysInARIns">0</p></div>
-                <div class="stat-card"><h4>Net Collection (2025)</h4><p id="netColl2025">0%</p></div>
+                <div class="stat-card">
+                    <h4>AR > 90 Days</h4>
+                    <p id="ar90Value">$0.00</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Days in AR (Ins)</h4>
+                    <p id="daysInARIns">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Days in AR (Self-Pay)</h4>
+                    <p id="daysInARSelfPay">0</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Net Collection (2025)</h4>
+                    <p id="netColl2025">0%</p>
+                </div>
             </div>
 
             <div class="dashboard-grid">
@@ -43,14 +56,57 @@
                     <h3>Net Collection Rate Trends</h3>
                     <canvas id="netCollectionChart"></canvas>
                 </div>
+                <div class="chart-box">
+                    <h3>Aging Bucket vs Claim Balance</h3>
+                    <canvas id="agingChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Days in AR Comparison</h3>
+                    <canvas id="daysInARChart"></canvas>
+                </div>
+            </div>
+
+            <div class="tables-section">
+                <div class="table-container">
+                    <h3>i. Based On AR Type Analysis</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Row Labels</th>
+                                <th>Sum of Billed Charge</th>
+                                <th>Sum of Balance</th>
+                                <th>Max of Days</th>
+                                <th>Avg Daily Charge</th>
+                                <th>Days in AR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="arTypeTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-container">
+                    <h3>iii. DOS Year Wise Analysis</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>DOS Year</th>
+                                <th>Billed Charge</th>
+                                <th>Payment</th>
+                                <th>Contractual Adj</th>
+                                <th>Net Collection Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dosYearTableBody">
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    
     <script type="module" src="../jsmodules/dashboard.js"></script>
-
 </body>
 
 </html>
