@@ -17,10 +17,10 @@
         <nav class="sidebar-nav">
             <a href="#" class="nav-item active">Dashboard</a>
             <a href="upload.html" class="nav-item">Upload Excel</a>
-            
         </nav>
         <button class="logout-btn" id="logoutbtn">Log Out</button>
     </div>
+
     <div class="main">
         <div class="topbar">
             <h1 class="page-title">Dashboard</h1>
@@ -28,10 +28,27 @@
         </div>
 
         <div class="content">
-            <p>Select a section from the sidebar to get started.</p>
+            <div class="summary-container">
+                <div class="stat-card"><h4>AR > 90 Days</h4><p id="ar90Value">$0.00</p></div>
+                <div class="stat-card"><h4>Days in AR (Ins)</h4><p id="daysInARIns">0</p></div>
+                <div class="stat-card"><h4>Net Collection (2025)</h4><p id="netColl2025">0%</p></div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="chart-box">
+                    <h3>AR Type Analysis</h3>
+                    <canvas id="arTypeChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Net Collection Rate Trends</h3>
+                    <canvas id="netCollectionChart"></canvas>
+                </div>
+            </div>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
     <script type="module" src="../jsmodules/dashboard.js"></script>
 
 </body>

@@ -4,7 +4,8 @@ const apiEndPoints = {
     login : `${BASE_URL}/login`,
     register: `${BASE_URL}/register`,
     upload: `${BASE_URL}/upload`,
-    dashboardpage: "../ui/dashboard.html"
+    dashboardpage: "../ui/dashboard.html",
+    dashboardData: `${BASE_URL}/reports`
 
 
 }
