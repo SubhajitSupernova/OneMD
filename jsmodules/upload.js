@@ -1,4 +1,15 @@
 import apiEndPoints from "../config/config.js";
+
+function checkAuth(){
+    const token = localStorage.getItem('onemed_auth_token');
+    if(!token){
+        localStorage.removeItem('onemed_auth_token');
+        sessionStorage.clear();
+        window.location.href = apiEndPoints.loginPage;
+    }
+}
+checkAuth();
+
 const uploadBtn = document.getElementById('uploadBtn');
 const fileInput = document.getElementById('fileInput');
 

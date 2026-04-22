@@ -1,4 +1,24 @@
 import apiEndPoints from "../config/config.js";
+const logoutBtn = document.getElementById('logoutbtn');
+
+function checkAuth() {
+    const token = localStorage.getItem('onemed_auth_token');
+    if (!token) {
+        localStorage.removeItem('onemed_auth_token');
+        sessionStorage.clear();
+        window.location.href = apiEndPoints.loginPage;
+    }
+}
+
+checkAuth();
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('onemed_auth_token');
+        sessionStorage.clear();
+        window.location.href = apiEndPoints.loginPage;
+        });
+}
+
 
 async function fetchDashboardData() {
     try {
