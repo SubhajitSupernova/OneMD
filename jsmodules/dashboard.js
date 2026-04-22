@@ -5,27 +5,27 @@ async function fetchDashboardData() {
         const response = await fetch(apiEndPoints.dashboardData);
         const data = await response.json();
 
-        // --- 1. Update Summary Cards ---
+
         document.getElementById('ar90Value').innerText = `$${Number(data.arOver90).toLocaleString()}`;
-        
-        // --- 2. Process AR Type Table & Days in AR Stats ---
+
+
         const arTypeBody = document.getElementById('arTypeTableBody');
         arTypeBody.innerHTML = '';
-        
+
         data.arType.forEach(item => {
-            // Formula: Average Daily Charge = Sum Billed / Max Days [cite: 33]
+
             const avgDaily = item.maxDays > 0 ? (item.sumBilled / item.maxDays) : 0;
-            // Formula: Days in AR = Sum Balance / Average Daily Charge [cite: 34]
+
             const daysInAR = avgDaily > 0 ? (item.sumBalance / avgDaily) : 0;
 
-            // Update Summary Cards for Insurance and Self-Pay [cite: 52, 54]
+
             if (item.ar_type === 'Insurance AR') {
                 document.getElementById('daysInARIns').innerText = daysInAR.toFixed(2);
             } else if (item.ar_type === 'Self-Pay AR') {
                 document.getElementById('daysInARSelfPay').innerText = daysInAR.toFixed(2);
             }
 
-            // Inject Table Row [cite: 6, 24]
+
             arTypeBody.innerHTML += `
                 <tr>
                     <td>${item.ar_type}</td>
@@ -38,13 +38,13 @@ async function fetchDashboardData() {
             `;
         });
 
-        // --- 3. Process DOS Year Table & Net Collection Rate ---
+
         const dosBody = document.getElementById('dosYearTableBody');
         dosBody.innerHTML = '';
-        
+
         const years = data.dosYear.map(y => y.dos_year);
         const rates = data.dosYear.map(y => {
-            // Formula: Payment / (Billed - Adjustment) [cite: 49]
+
             const denominator = y.billed - y.adjustment;
             const rate = denominator > 0 ? ((y.payment / denominator) * 100) : 0;
 
@@ -60,13 +60,13 @@ async function fetchDashboardData() {
             return rate.toFixed(2);
         });
 
-        // Set top summary card for 2025 [cite: 56]
+
         const index2025 = years.indexOf(2025);
         if (index2025 !== -1) {
             document.getElementById('netColl2025').innerText = `${rates[index2025]}%`;
         }
 
-        // --- 4. Render All Charts [cite: 5, 61, 75, 94] ---
+
         renderCharts(data.arType, years, rates, data.agingBuckets);
 
     } catch (error) {
@@ -75,19 +75,19 @@ async function fetchDashboardData() {
 }
 
 function renderCharts(arTypeData, years, rates, agingBuckets) {
-    // 1. AR Type Analysis (Pie)
+
     new Chart(document.getElementById('arTypeChart'), {
         type: 'pie',
         data: {
             labels: arTypeData.map(d => d.ar_type),
             datasets: [{
                 data: arTypeData.map(d => d.sumBalance),
-                backgroundColor: ['#3498db', '#e67e22']
+                backgroundColor: ['#008fee', '#fa7f13']
             }]
         }
     });
 
-    // 2. Net Collection Rate Trends (Bar)
+
     new Chart(document.getElementById('netCollectionChart'), {
         type: 'bar',
         data: {
@@ -95,25 +95,25 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
             datasets: [{
                 label: 'Net Collection %',
                 data: rates,
-                backgroundColor: '#2ecc71'
+                backgroundColor: ['#e43e8c', '#a5dd5b']
             }]
         },
         options: { scales: { y: { beginAtZero: true, max: 100 } } }
     });
 
-    // 3. Aging Bucket vs Claim Balance (Doughnut) [cite: 94, 98]
+
     new Chart(document.getElementById('agingChart'), {
         type: 'doughnut',
         data: {
             labels: agingBuckets.map(b => b.bucket),
             datasets: [{
                 data: agingBuckets.map(b => b.balance),
-                backgroundColor: ['#1a535c', '#4ecdc4', '#f7fff7', '#ff6b6b', '#ffe66d', '#292f36']
+                backgroundColor: ['#1a535c', '#4eb3ac', '#2a4ec4', '#ff6b6b', '#ffe66d', '#292f36']
             }]
         }
     });
 
-    // 4. Days in AR Comparison (Bar) [cite: 61]
+
     new Chart(document.getElementById('daysInARChart'), {
         type: 'bar',
         data: {
