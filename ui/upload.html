@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OneMed Billing — Upload</title>
+    <link rel="stylesheet" href="./dashboard.css" />
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="sidebar-logo">
+            <img src="../assets/logo.png" alt="OneMed" />
+            <span>OneMed Billing</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">Dashboard</a>
+            <a href="upload.html" class="nav-item active">Upload Excel</a>
+           
+        </nav>
+        <button class="logout-btn" id="logoutbtn">Log Out</button>
+    </div>
+
+    <div class="main">
+        <div class="topbar">
+            <h1 class="page-title">Upload Billing Files</h1>
+        </div>
+
+        <div class="content">
+            <div class="upload-container"
+                style="border: 2px dashed #444; padding: 40px; text-align: center; border-radius: 8px; background: #1a1a2e;">
+                <h3>Select Excel or CSV File</h3>
+                <p>Accepted formats: .xls, .xlsx, .csv</p>
+
+                <input type="file" id="fileInput" accept=".xls,.xlsx,.csv" style="margin: 20px 0;" />
+                <br>
+                <button id="uploadBtn"
+                    style="padding: 10px 20px; background: #6c5ce7; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                    Upload to System
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../jsmodules/upload.js"></script>
+</body>
+
+</html>
