@@ -82,7 +82,9 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
         },
         options: 
             { 
+                maintainAspectRatio: false,
                 plugins: { 
+
                     legend: { 
                         position: 'bottom' ,
                         labels:{
@@ -100,14 +102,35 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
     new Chart(document.getElementById('netCollectionChart'), {
         type: 'bar',
         data: {
+
             labels: years,
             datasets: [{
                 label: 'Net Collection %',
                 data: rates,
-                backgroundColor: ['#e43e8c', '#a5dd5b']
+                backgroundColor: ['#ffb6d8', '#dfa7ff']
             }]
         },
-        options: { scales: { y: { beginAtZero: true, max: 100 } } }
+        options: { 
+            maintainAspectRatio: false,
+            scales: { 
+                    y: { 
+                        beginAtZero: true, 
+                        max: 100 
+                    } 
+                },plugins: { 
+                    legend: { 
+                        position: 'bottom' ,
+                        labels:{
+                            color: '#000000',
+                            padding: 20,
+                            margin: 20,
+                            font: {
+                                size: '12'
+                            }
+                        }
+                    } 
+                } 
+            }
     });
     new Chart(document.getElementById('agingChart'), {
         type: 'doughnut',
@@ -116,7 +139,24 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
             datasets: [{
                 data: agingBuckets.map(b => b.balance),
                 backgroundColor: ['#1a535c', '#4eb3ac', '#2a4ec4', '#ff6b6b', '#ffe66d', '#292f36']
-            }]
+            },]
+        },
+        options: { 
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: {   
+                    position: 'bottom' ,
+                    labels:{
+                        color: '#000000',
+                        padding: 20,
+                        margin: 20,
+                        font: {         
+                            size: '12'      
+                        }
+                    }
+
+                }
+            }
         }
     });
     new Chart(document.getElementById('daysInARChart'), {
@@ -131,6 +171,23 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
                 }),
                 backgroundColor: ['#8e44ad', '#2c3e50']
             }]
+        },
+        options: { 
+            maintainAspectRatio: false,
+            plugins: { 
+                legend: {   
+                    position: 'bottom' ,
+                    labels:{
+                        color: '#000000',
+                        padding: 20,
+                        margin: 20,
+                        font: {         
+                            size: '12'      
+                        }
+                    }
+                    
+                }
+            }
         }
     });
 }
