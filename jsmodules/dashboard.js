@@ -69,7 +69,6 @@ async function fetchDashboardData() {
         console.error("Dashboard Error:", error);
     }
 }
-
 function renderCharts(arTypeData, years, rates, agingBuckets) {
     new Chart(document.getElementById('arTypeChart'), {
         type: 'pie',
