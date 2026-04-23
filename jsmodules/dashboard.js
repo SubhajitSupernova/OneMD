@@ -1,6 +1,5 @@
 import apiEndPoints from "../config/config.js";
 const logoutBtn = document.getElementById('logoutbtn');
-
 function checkAuth() {
     const token = localStorage.getItem('onemed_auth_token');
     if (!token) {
@@ -9,7 +8,6 @@ function checkAuth() {
         window.location.href = apiEndPoints.loginPage;
     }
 }
-
 checkAuth();
 if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
@@ -18,34 +16,21 @@ if (logoutBtn) {
         window.location.href = apiEndPoints.loginPage;
         });
 }
-
-
 async function fetchDashboardData() {
     try {
         const response = await fetch(apiEndPoints.dashboardData);
         const data = await response.json();
-
-
         document.getElementById('ar90Value').innerText = `$${Number(data.arOver90).toLocaleString()}`;
-
-
         const arTypeBody = document.getElementById('arTypeTableBody');
         arTypeBody.innerHTML = '';
-
         data.arType.forEach(item => {
-
             const avgDaily = item.maxDays > 0 ? (item.sumBilled / item.maxDays) : 0;
-
             const daysInAR = avgDaily > 0 ? (item.sumBalance / avgDaily) : 0;
-
-
             if (item.ar_type === 'Insurance AR') {
                 document.getElementById('daysInARIns').innerText = daysInAR.toFixed(2);
             } else if (item.ar_type === 'Self-Pay AR') {
                 document.getElementById('daysInARSelfPay').innerText = daysInAR.toFixed(2);
             }
-
-
             arTypeBody.innerHTML += `
                 <tr>
                     <td>${item.ar_type}</td>
@@ -57,17 +42,12 @@ async function fetchDashboardData() {
                 </tr>
             `;
         });
-
-
         const dosBody = document.getElementById('dosYearTableBody');
         dosBody.innerHTML = '';
-
         const years = data.dosYear.map(y => y.dos_year);
         const rates = data.dosYear.map(y => {
-
             const denominator = y.billed - y.adjustment;
             const rate = denominator > 0 ? ((y.payment / denominator) * 100) : 0;
-
             dosBody.innerHTML += `
                 <tr>
                     <td>${y.dos_year}</td>
@@ -79,14 +59,10 @@ async function fetchDashboardData() {
             `;
             return rate.toFixed(2);
         });
-
-
         const index2025 = years.indexOf(2025);
         if (index2025 !== -1) {
             document.getElementById('netColl2025').innerText = `${rates[index2025]}%`;
         }
-
-
         renderCharts(data.arType, years, rates, data.agingBuckets);
 
     } catch (error) {
@@ -95,19 +71,32 @@ async function fetchDashboardData() {
 }
 
 function renderCharts(arTypeData, years, rates, agingBuckets) {
-
     new Chart(document.getElementById('arTypeChart'), {
         type: 'pie',
         data: {
             labels: arTypeData.map(d => d.ar_type),
             datasets: [{
                 data: arTypeData.map(d => d.sumBalance),
-                backgroundColor: ['#008fee', '#fa7f13']
+                backgroundColor: ['#3c3ed4da', '#fa7f13']
             }]
-        }
+        },
+        options: 
+            { 
+                plugins: { 
+                    legend: { 
+                        position: 'bottom' ,
+                        labels:{
+                            color: '#000000',
+                            padding: 20,
+                            margin: 20,
+                            font: {
+                                size: '15'
+                            }
+                        }
+                    } 
+                }
+             }
     });
-
-
     new Chart(document.getElementById('netCollectionChart'), {
         type: 'bar',
         data: {
@@ -120,8 +109,6 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
         },
         options: { scales: { y: { beginAtZero: true, max: 100 } } }
     });
-
-
     new Chart(document.getElementById('agingChart'), {
         type: 'doughnut',
         data: {
@@ -132,8 +119,6 @@ function renderCharts(arTypeData, years, rates, agingBuckets) {
             }]
         }
     });
-
-
     new Chart(document.getElementById('daysInARChart'), {
         type: 'bar',
         data: {
